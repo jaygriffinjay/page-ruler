@@ -2,6 +2,8 @@
 
 A Chrome and Brave extension for checking alignment on any page: a red line across the page and one down it, following the cursor, with the cursor's position read out beside it. Pin lines where you want them and compare: each pinned line keeps its position, and the cursor's readout shows how far it is from the last one.
 
+![Page Ruler on a landing page: a dashed line pinned along the tops of three cards, and the cursor on the middle card's top edge reading Δy +2, so that card sits 2px low](docs/screenshot.png)
+
 ## Use
 
 | Key                         | What it does                                                           |
