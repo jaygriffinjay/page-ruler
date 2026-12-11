@@ -1,0 +1,27 @@
+@reference "../styles/globals.css";
+
+/* the playground's centered column */
+.page {
+  @apply mx-auto flex max-w-content flex-col gap-flow px-6 py-16;
+}
+
+/* the heading and the card side by side, their tops lined up, to try the ruler on */
+.pair {
+  @apply mt-8 flex items-start gap-8;
+}
+
+/* the left column, holding the heading */
+.feed {
+  @apply flex flex-1 flex-col gap-2;
+}
+
+/* the heading, with no margin of its own so the pair's alignment is all in the module */
+.heading {
+  @apply m-0;
+}
+
+/* the card, nudged 3px too low on purpose: the ruler should show it */
+.card {
+  @apply border-border bg-card w-64 rounded-lg border p-4;
+  margin-top: 3px;
+}

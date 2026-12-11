@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-extension
+.env*.local
+.DS_Store
+*.tsbuildinfo
+scratch

@@ -1,0 +1,207 @@
+/* Plain CSS, no Tailwind or theme variables: on a site the ruler is in a shadow root of its own,
+   where the app's theme doesn't reach, so it carries everything it needs. */
+
+/* the whole ruler: over the window, taking no clicks, in small mono type */
+.ruler {
+  --ruler-red: #ff2d55;
+  --ruler-label: rgb(0 0 0 / 0.82);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  font:
+    500 11px / 1.35 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* a line across the window, its top edge at --at */
+.across {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--at);
+  height: 1px;
+  background: var(--ruler-red);
+}
+
+/* a line down the window, its left edge at --at */
+.down {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 1px;
+  background: var(--ruler-red);
+}
+
+/* a pinned line: dashed, to tell it from the cursor's */
+.pinned {
+  background: none;
+
+  &.across {
+    background: repeating-linear-gradient(90deg, var(--ruler-red) 0 6px, transparent 6px 10px);
+  }
+
+  &.down {
+    background: repeating-linear-gradient(180deg, var(--ruler-red) 0 6px, transparent 6px 10px);
+  }
+}
+
+/* a pinned line's position: above a line across, at the window's left; beside a line down, at its top */
+.pinLabel {
+  position: absolute;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--ruler-label);
+  white-space: nowrap;
+
+  .across > & {
+    left: 6px;
+    bottom: 3px;
+  }
+
+  .down > & {
+    top: 6px;
+    left: 4px;
+  }
+}
+
+/* the cursor's position, just below and right of it; flipped to the other side near the window's
+   right or bottom edge so it stays in view */
+.readout {
+  --dx: 14px;
+  --dy: 14px;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: flex;
+  flex-direction: column;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--ruler-label);
+  white-space: nowrap;
+  transform: translate(var(--dx), var(--dy));
+
+  &[data-flip-x] {
+    --dx: calc(-100% - 14px);
+  }
+
+  &[data-flip-y] {
+    --dy: calc(-100% - 14px);
+  }
+}
+
+/* how far the cursor is from the last pinned line, in the red */
+.delta {
+  color: #ff8fa6;
+}
+
+/* ─── the keys, in the corner ─── */
+
+/* a point at the bottom-left corner of what you can see (the visual viewport, from --view-left,
+   --view-bottom and --view-scale), scaled back by the pinch zoom so what hangs off it keeps its size */
+.corner {
+  position: absolute;
+  left: var(--view-left);
+  top: var(--view-bottom);
+  width: 0;
+  height: 0;
+  transform: scale(calc(1 / var(--view-scale)));
+  transform-origin: 0 0;
+}
+
+/* the icon and its list, 8px in from the corner; the one part of the ruler that takes the pointer */
+.keys {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  pointer-events: auto;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* the keyboard icon, on a dark tile, brighter while hovered */
+.keysIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--ruler-label);
+  color: rgb(255 255 255 / 0.75);
+  cursor: default;
+
+  & svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .keys:hover & {
+    color: #fff;
+  }
+}
+
+/* the list, above the icon, shown while the icon or the list is hovered; its 6px of transparent
+   padding at the bottom bridges the gap to the icon, so moving up from the icon doesn't close it */
+.keysPanel {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  display: none;
+  padding-bottom: 6px;
+
+  .keys:hover & {
+    display: block;
+  }
+}
+
+/* each key and what it does, in two columns, on the dark label */
+.keysList {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: rgb(0 0 0 / 0.88);
+  white-space: nowrap;
+}
+
+/* one row: its key and what it does sit in the list's two columns */
+.keysRow {
+  display: contents;
+
+  & dt,
+  & dd {
+    margin: 0;
+  }
+
+  & dd {
+    color: rgb(255 255 255 / 0.85);
+  }
+}
+
+/* a key's name, in a small bordered box */
+.kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 1px 6px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 5px;
+  font: inherit;
+  text-align: center;
+}
+
+/* which lines are showing, under the list */
+.keysMode {
+  margin: 6px 0 0;
+  padding: 6px 14px;
+  border-radius: 9px;
+  background: rgb(0 0 0 / 0.88);
+  color: var(--ruler-red);
+}
